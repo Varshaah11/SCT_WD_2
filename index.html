@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProTimer - Advanced Stopwatch</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Enhanced Background Animation -->
+    <div class="background-animation">
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+            <div class="shape shape-5"></div>
+            <div class="shape shape-6"></div>
+        </div>
+        <div class="particle-field">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+        <div class="grid-overlay"></div>
+    </div>
+    
+    <div class="container">
+        <div class="stopwatch-card">
+            <!-- Header -->
+            <div class="header">
+                <div class="logo">
+                    <i class="fas fa-stopwatch"></i>
+                    <h1>ProTimer</h1>
+                </div>
+                <div class="theme-toggle">
+                    <button id="themeToggle" class="theme-btn">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Time Display -->
+            <div class="main-display">
+                <div class="time-container">
+                    <div class="time-display" id="timeDisplay">
+                        <span class="time-segment">
+                            <span id="hours">00</span>
+                            <span class="label">HR</span>
+                        </span>
+                        <span class="separator">:</span>
+                        <span class="time-segment">
+                            <span id="minutes">00</span>
+                            <span class="label">MIN</span>
+                        </span>
+                        <span class="separator">:</span>
+                        <span class="time-segment">
+                            <span id="seconds">00</span>
+                            <span class="label">SEC</span>
+                        </span>
+                        <span class="separator">:</span>
+                        <span class="time-segment">
+                            <span id="milliseconds">00</span>
+                            <span class="label">MS</span>
+                        </span>
+                    </div>
+                    
+                    <!-- Progress Ring -->
+                    <div class="progress-ring">
+                        <svg class="progress-ring-svg" width="120" height="120">
+                            <circle class="progress-ring-circle-bg" cx="60" cy="60" r="50"></circle>
+                            <circle class="progress-ring-circle" cx="60" cy="60" r="50" id="progressCircle"></circle>
+                        </svg>
+                        <div class="progress-center">
+                            <i class="fas fa-play" id="progressIcon"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Control Panel -->
+            <div class="control-panel">
+                <div class="primary-controls">
+                    <button id="startBtn" class="control-btn primary start-btn">
+                        <i class="fas fa-play"></i>
+                        <span>Start</span>
+                    </button>
+                    <button id="pauseBtn" class="control-btn primary pause-btn" disabled>
+                        <i class="fas fa-pause"></i>
+                        <span>Pause</span>
+                    </button>
+                    <button id="resetBtn" class="control-btn secondary reset-btn">
+                        <i class="fas fa-redo"></i>
+                        <span>Reset</span>
+                    </button>
+                </div>
+                
+                <div class="secondary-controls">
+                    <button id="lapBtn" class="control-btn secondary lap-btn" disabled>
+                        <i class="fas fa-flag"></i>
+                        <span>Lap</span>
+                    </button>
+                    <button id="exportBtn" class="control-btn secondary export-btn">
+                        <i class="fas fa-download"></i>
+                        <span>Export</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Statistics Panel (Average Lap Removed) -->
+            <div class="stats-panel" id="statsPanel">
+                <div class="stat-item">
+                    <div class="stat-value" id="totalLaps">0</div>
+                    <div class="stat-label">Total Laps</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="bestLap">--:--:--:--</div>
+                    <div class="stat-label">Best Lap</div>
+                </div>
+            </div>
+
+            <!-- Lap Times Section -->
+            <div class="lap-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-list-ol"></i> Lap Times</h2>
+                    <div class="lap-controls">
+                        <button id="clearLapsBtn" class="control-btn mini clear-btn">
+                            <i class="fas fa-trash"></i>
+                            Clear All
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="lap-container">
+                    <div id="lapList" class="lap-list">
+                        <div class="empty-state">
+                            <i class="fas fa-flag-checkered"></i>
+                            <p>No lap times recorded yet</p>
+                            <small>Start the timer and click "Lap" to record times</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Keyboard Shortcuts Info -->
+            <div class="shortcuts-info" id="shortcutsInfo">
+                <button class="shortcuts-toggle" id="shortcutsToggle">
+                    <i class="fas fa-keyboard"></i>
+                    Shortcuts
+                </button>
+                <div class="shortcuts-panel" id="shortcutsPanel">
+                    <div class="shortcut-item">
+                        <kbd>Space</kbd>
+                        <span>Start/Pause</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>R</kbd>
+                        <span>Reset</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>L</kbd>
+                        <span>Lap</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>C</kbd>
+                        <span>Clear Laps</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>T</kbd>
+                        <span>Toggle Theme</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sound Toggle -->
+    <div class="sound-toggle">
+        <button id="soundToggle" class="sound-btn">
+            <i class="fas fa-volume-up"></i>
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
